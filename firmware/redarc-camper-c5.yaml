@@ -71,6 +71,17 @@ esp32:
       # (mbedtls_ssl_setup -0x7F00, "Failed to fetch manifest").
       CONFIG_MBEDTLS_INTERNAL_MEM_ALLOC: n
       CONFIG_MBEDTLS_EXTERNAL_MEM_ALLOC: y
+      # Bluetooth controller mbuf pool. Every ACL packet the host sends takes a block from MSYS_1
+      # (packets up to 256 bytes, i.e. all R-Bus traffic), and so do incoming notifications and
+      # scan reports; with the default 12 blocks the pool ran dry under load and the controller
+      # aborted (task hciT: assert failed: hci_driver_vhci_host_tx hci_driver_standard.c:70 (om)).
+      # 24 blocks costs ~3.4 KB of internal RAM, paid for by the Wi-Fi buffers below.
+      CONFIG_BT_LE_MSYS_1_BLOCK_COUNT: "24"
+      # Wi-Fi: enabling PSRAM raises the static RX buffers from 10 to 16 and the AMPDU RX window
+      # from 6 to 16 (~1.6 KB each, allocated at Wi-Fi start). Back to the no-PSRAM defaults: plenty
+      # for the API, web page and updates, and it more than covers the larger Bluetooth pool.
+      CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM: "10"
+      CONFIG_ESP_WIFI_RX_BA_WIN: "6"
 
 psram:
   mode: quad
