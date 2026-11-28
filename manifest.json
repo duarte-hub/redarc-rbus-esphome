@@ -1,0 +1,37 @@
+{
+  "name": "REDARC TVMS bridge",
+  "version": "2026.11.17",
+  "home_assistant_domain": "esphome",
+  "builds": [
+    {
+      "chipFamily": "ESP32-C6",
+      "ota": {
+        "path": "redarc-camper-2026.11.17.ota.bin",
+        "md5": "90644b11b4ddfcadbf3ef7c13c79144c",
+        "release_url": "https://github.com/duarte-hub/redarc-rbus-esphome/releases/tag/v2026.11.17",
+        "summary": "redarc-rbus-esphome 2026.11.17"
+      },
+      "parts": [
+        {
+          "path": "redarc-camper-2026.11.17.factory.bin",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "chipFamily": "ESP32-C5",
+      "ota": {
+        "path": "redarc-camper-c5-2026.11.17.ota.bin",
+        "md5": "37b34978eb0943e4ae7fd4639249d57b",
+        "release_url": "https://github.com/duarte-hub/redarc-rbus-esphome/releases/tag/v2026.11.17",
+        "summary": "redarc-rbus-esphome 2026.11.17"
+      },
+      "parts": [
+        {
+          "path": "redarc-camper-c5-2026.11.17.factory.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
